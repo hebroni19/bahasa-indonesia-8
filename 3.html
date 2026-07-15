@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 3 - Teks Eksplanasi | Bahasa Indonesia Kelas 8</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #0B1120;
+            --card-bg: #151E32;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-gold);
+            font-size: 0.9rem;
+        }
+
+        .top-nav a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+        .top-nav a:hover { color: var(--gold); }
+        .top-nav span { color: var(--border-gold); }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .chapter-header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        .chapter-header p { color: var(--text-muted); font-size: 1.1rem; font-style: italic; max-width: 700px; margin: 0 auto; }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--gold), #B8941F); color: var(--dark-bg); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+        .btn-outline { border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: var(--dark-bg); }
+
+        .section-content { margin-bottom: 40px; }
+        .section-content h2 { font-size: 1.8rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--border-gold); }
+        .section-content h3 { font-size: 1.3rem; color: var(--text-light); margin: 25px 0 15px; }
+        .section-content p, .section-content li { color: var(--text-muted); margin-bottom: 15px; }
+        .section-content ul, .section-content ol { padding-left: 25px; margin-bottom: 20px; }
+        .section-content li { margin-bottom: 10px; }
+
+        .highlight-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box strong { color: var(--gold); display: block; margin-bottom: 8px; }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            margin: 30px 0;
+            background: var(--card-bg);
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { background: rgba(212, 175, 55, 0.1); color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 700; }
+        td { color: var(--text-muted); }
+
+        .exam-points {
+            background: var(--card-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .exam-points h3 { color: var(--gold); margin-top: 0; }
+
+        .chapter-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-gold);
+            text-align: center;
+        }
+
+        .footer-info { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+        .footer-links a { color: var(--gold); text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { text-decoration: underline; }
+        .copyright { color: var(--text-muted); font-size: 0.85rem; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .chapter-header h1 { font-size: 2rem; }
+            .action-buttons { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- TOP NAVIGATION -->
+        <nav class="top-nav">
+            <a href="index.html">Bahasa Indonesia Kelas 8</a>
+            <span>|</span>
+            <a href="index.html">Beranda</a>
+            <span>|</span>
+            <a href="index.html#daftar-pertemuan">Daftar Bab</a>
+            <span>|</span>
+            <a href="index.html#penulis">Penulis</a>
+        </nav>
+
+        <!-- CHAPTER HEADER -->
+        <header class="chapter-header">
+            <h1>BAB 3<br>Teks Eksplanasi</h1>
+            <p>Menjelaskan proses "mengapa" dan "bagaimana" fenomena alam atau sosial terjadi secara ilmiah dan sistematis. Membangun literasi sains melalui pemahaman kausalitas.</p>
+            
+            <div class="action-buttons">
+                <a href="index.html" class="btn btn-outline">🏠 Beranda</a>
+                <a href="uji-formatif-3.html" class="btn btn-primary">📝 Uji Formatif Bab 3</a>
+                <a href="4.html" class="btn btn-outline">Bab Selanjutnya →</a>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- A. Pengertian -->
+            <section class="section-content">
+                <h2>A. Pengertian dan Hakikat Teks Eksplanasi</h2>
+                <p>Teks eksplanasi merupakan teks yang menjelaskan tentang proses "mengapa" dan "bagaimana" suatu fenomena alam, sosial, atau budaya terjadi. Berbeda dengan teks deskripsi yang menggambarkan ciri-ciri objek, atau teks laporan percobaan yang mendokumentasikan hasil eksperimen, teks eksplanasi berfokus pada penjelasan kausalitas (sebab-akibat) dari suatu peristiwa.</p>
+                <p>Kata "eksplanasi" berasal dari bahasa Inggris "explanation" yang berarti penjelasan. Teks ini bersifat informatif dan edukatif, bertujuan memberikan pemahaman mendalam tentang proses terjadinya sesuatu berdasarkan fakta ilmiah.</p>
+                
+                <h3>Karakteristik Teks Eksplanasi:</h3>
+                <ul>
+                    <li><strong>Bersifat Informatif:</strong> Memberikan pengetahuan baru kepada pembaca tentang suatu fenomena.</li>
+                    <li><strong>Faktual:</strong> Berdasarkan fakta dan data ilmiah, bukan opini atau imajinasi.</li>
+                    <li><strong>Kausalitas:</strong> Menjelaskan hubungan sebab-akibat dari suatu peristiwa.</li>
+                    <li><strong>Objektif:</strong> Tidak memihak dan tidak mencoba memengaruhi pembaca.</li>
+                    <li><strong>Sistematis:</strong> Disusun secara terstruktur dan logis.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Definisi Menurut Para Ahli:</strong>
+                    <p><em>Kemendikbudristek (2022):</em> Teks eksplanasi adalah teks yang menjelaskan tentang proses terjadinya suatu fenomena alam atau sosial secara rinci dan ilmiah.</p>
+                    <p><em>Gorys Keraf (2021):</em> Eksplanasi adalah tulisan yang mengandung penjelasan tentang suatu proses atau peristiwa, baik alam maupun sosial, yang bersifat faktual dan ilmiah.</p>
+                </div>
+            </section>
+
+            <!-- B. Fungsi -->
+            <section class="section-content">
+                <h2>B. Fungsi dan Peran Teks Eksplanasi</h2>
+                <p>Teks eksplanasi memiliki beberapa fungsi strategis dalam kehidupan:</p>
+                <ol>
+                    <li><strong>Fungsi Edukatif:</strong> Memberikan pemahaman ilmiah tentang fenomena yang terjadi di sekitar kita, sehingga meningkatkan literasi sains masyarakat.</li>
+                    <li><strong>Fungsi Informatif:</strong> Menyampaikan informasi faktual tentang proses terjadinya suatu peristiwa kepada khalayak.</li>
+                    <li><strong>Fungsi Preventif:</strong> Dengan memahami proses terjadinya bencana alam atau fenomena sosial, masyarakat dapat mengambil langkah pencegahan.</li>
+                    <li><strong>Fungsi Ilmiah:</strong> Menjadi media komunikasi ilmiah antar peneliti atau akademisi untuk mendiskusikan suatu fenomena.</li>
+                    <li><strong>Fungsi Dokumentasi:</strong> Mencatat dan mengarsipkan penjelasan tentang fenomena tertentu sebagai referensi ilmiah.</li>
+                </ol>
+            </section>
+
+            <!-- C. Struktur -->
+            <section class="section-content">
+                <h2>C. Struktur Teks Eksplanasi</h2>
+                <p>Teks eksplanasi memiliki struktur yang khas dan sistematis, terdiri dari tiga bagian utama:</p>
+                
+                <h3>1. Pernyataan Umum (General Statement)</h3>
+                <p>Bagian ini berisi pengantar tentang fenomena yang akan dijelaskan. Pernyataan umum memberikan gambaran umum tentang topik dan mengapa fenomena tersebut penting untuk dibahas. Biasanya berisi definisi atau identifikasi fenomena.</p>
+                <p><strong>Contoh:</strong> "Pelangi adalah fenomena alam yang terjadi akibat pembiasan cahaya matahari oleh tetesan air hujan. Fenomena ini sering muncul setelah hujan reda di sore hari."</p>
+
+                <h3>2. Deretan Penjelas (Sequence of Explanations)</h3>
+                <p>Bagian ini merupakan inti dari teks eksplanasi yang menjelaskan proses terjadinya fenomena secara rinci dan bertahap. Deretan penjelas biasanya terdiri dari beberapa paragraf yang menjelaskan urutan sebab-akibat atau proses terjadinya fenomena.</p>
+                <p><strong>Contoh:</strong> "Proses terjadinya pelangi dimulai ketika cahaya matahari menembus tetesan air hujan. Cahaya tersebut kemudian dibiaskan dan dipantulkan di dalam tetesan air. Karena cahaya matahari terdiri dari berbagai warna dengan panjang gelombang berbeda, maka setiap warna dibiaskan dengan sudut yang berbeda pula. Akibatnya, warna-warna tersebut terpisah dan membentuk busur warna di langit."</p>
+
+                <h3>3. Interpretasi/Simpulan (Interpretation/Conclusion)</h3>
+                <p>Bagian ini berisi kesimpulan atau interpretasi penulis terhadap penjelasan yang telah dipaparkan. Interpretasi dapat berupa ringkasan proses, makna fenomena, atau implikasi dari fenomena tersebut.</p>
+                <p><strong>Contoh:</strong> "Dengan demikian, pelangi merupakan bukti nyata bahwa cahaya matahari terdiri dari berbagai warna yang dapat dipisahkan melalui proses pembiasan. Fenomena ini tidak hanya indah dipandang, tetapi juga memberikan pemahaman tentang sifat cahaya."</p>
+
+                <div class="highlight-box">
+                    <strong>Catatan Penting:</strong>
+                    <p>Tidak semua teks eksplanasi memiliki bagian interpretasi/simpulan yang eksplisit. Beberapa teks hanya terdiri dari pernyataan umum dan deretan penjelas. Namun, struktur tiga bagian ini adalah struktur ideal yang paling lengkap.</p>
+                </div>
+            </section>
+
+            <!-- D. Kaidah Kebahasaan -->
+            <section class="section-content">
+                <h2>D. Kaidah Kebahasaan Teks Eksplanasi</h2>
+                <p>Untuk menjaga objektivitas dan kejelasan penjelasan, teks eksplanasi menggunakan ciri kebahasaan khusus:</p>
+                <ul>
+                    <li><strong>Menggunakan Konjungsi Kausalitas (Sebab-Akibat):</strong> Seperti <em>karena, sebab, oleh karena itu, sehingga, akibatnya</em> untuk menunjukkan hubungan sebab-akibat (Contoh: <em>"Pelangi terjadi karena cahaya matahari dibiaskan oleh tetesan air hujan"</em>).</li>
+                    <li><strong>Menggunakan Konjungsi Temporal (Urutan Waktu):</strong> Seperti <em>kemudian, selanjutnya, setelah itu, lalu, pertama, kedua</em> untuk menunjukkan urutan proses (Contoh: <em>"Pertama, cahaya matahari menembus tetesan air. Kemudian, cahaya tersebut dibiaskan..."</em>).</li>
+                    <li><strong>Menggunakan Kata Teknis/Ilmiah:</strong> Istilah khusus yang berkaitan dengan bidang fenomena yang dijelaskan (Contoh: <em>pembiasan, refleksi, spektrum, evaporasi, kondensasi</em>).</li>
+                    <li><strong>Menggunakan Kalimat Pasif:</strong> Untuk menekankan pada proses atau objek, bukan pelakunya (Contoh: <em>"Cahaya dibiaskan oleh tetesan air"</em>, bukan <em>"Tetesan air membiaskan cahaya"</em>).</li>
+                    <li><strong>Menggunakan Kata Kerja Material:</strong> Kata kerja yang menunjukkan tindakan atau proses fisik (Contoh: <em>menembus, memantul, menguap, mengalir</em>).</li>
+                </ul>
+            </section>
+
+            <!-- E. Perbedaan dengan Teks Lain -->
+            <section class="section-content">
+                <h2>E. Perbedaan Teks Eksplanasi dengan Teks Lain</h2>
+                <p>Untuk memahami kekhasan teks eksplanasi, perhatikan tabel perbandingan berikut:</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspek</th>
+                                <th>Teks Eksplanasi</th>
+                                <th>Teks Laporan Percobaan</th>
+                                <th>Teks Deskripsi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fokus Utama</strong></td>
+                                <td>Menjelaskan proses "mengapa" dan "bagaimana" fenomena terjadi</td>
+                                <td>Mendokumentasikan tujuan, proses, dan hasil percobaan</td>
+                                <td>Menggambarkan ciri-ciri objek secara rinci</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sifat</strong></td>
+                                <td>Informatif, kausalitas, objektif</td>
+                                <td>Objektif, sistematis, dapat diulang</td>
+                                <td>Subjektif, impresif, sensorik</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Struktur</strong></td>
+                                <td>Pernyataan umum, deretan penjelas, interpretasi</td>
+                                <td>Tujuan, alat/bahan, langkah, hasil, simpulan</td>
+                                <td>Identifikasi, deskripsi bagian, deskripsi manfaat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kaidah Kebahasaan Dominan</strong></td>
+                                <td>Konjungsi kausalitas dan temporal</td>
+                                <td>Kalimat pasif dan konjungsi kronologis</td>
+                                <td>Majas, kata sifat, panca indra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tujuan</strong></td>
+                                <td>Memberikan pemahaman tentang proses fenomena</td>
+                                <td>Mendokumentasikan hasil eksperimen</td>
+                                <td>Membuat pembaca seolah-olah melihat/merasakan objek</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contoh</strong></td>
+                                <td>Proses terjadinya hujan, pelangi, gempa bumi</td>
+                                <td>Laporan pembuatan slime, percobaan fotosintesis</td>
+                                <td>Deskripsi pantai, gunung, atau tokoh</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- F. Contoh Teks Eksplanasi -->
+            <section class="section-content">
+                <h2>F. Contoh Teks Eksplanasi</h2>
+                
+                <h3>Contoh 1: Proses Terjadinya Hujan</h3>
+                <div class="highlight-box">
+                    <strong>Pernyataan Umum:</strong>
+                    <p>Hujan adalah fenomena alam yang merupakan bagian dari siklus hidrologi. Hujan terjadi ketika uap air di atmosfer mengalami kondensasi dan jatuh ke permukaan bumi dalam bentuk tetesan air.</p>
+                    
+                    <strong>Deretan Penjelas:</strong>
+                    <p>Proses terjadinya hujan dimulai dengan evaporasi, yaitu penguapan air dari permukaan bumi (laut, sungai, danau) akibat panas matahari. Uap air tersebut naik ke atmosfer dan mengalami pendinginan. Ketika suhu udara turun mencapai titik jenuh, uap air mengalami kondensasi dan membentuk awan.</p>
+                    <p>Di dalam awan, tetesan-tetesan air kecil saling bergabung membentuk tetesan yang lebih besar. Ketika tetesan air sudah terlalu berat untuk ditahan oleh udara, maka air tersebut jatuh ke permukaan bumi sebagai hujan.</p>
+                    
+                    <strong>Interpretasi:</strong>
+                    <p>Dengan demikian, hujan merupakan hasil dari proses siklus hidrologi yang melibatkan evaporasi, kondensasi, dan presipitasi. Fenomena ini sangat penting bagi kehidupan karena menyediakan air tawar bagi makhluk hidup.</p>
+                </div>
+
+                <h3>Contoh 2: Fenomena Pemanasan Global</h3>
+                <div class="highlight-box">
+                    <strong>Pernyataan Umum:</strong>
+                    <p>Pemanasan global adalah fenomena peningkatan suhu rata-rata bumi yang terjadi akibat efek rumah kaca. Fenomena ini menjadi isu global yang mengancam keseimbangan ekosistem.</p>
+                    
+                    <strong>Deretan Penjelas:</strong>
+                    <p>Pemanasan global terjadi karena peningkatan konsentrasi gas rumah kaca di atmosfer, seperti karbon dioksida (CO2), metana (CH4), dan nitro oksida (N2O). Gas-gas tersebut berasal dari aktivitas manusia seperti pembakaran bahan bakar fosil, deforestasi, dan industri.</p>
+                    <p>Gas rumah kaca berfungsi seperti selimut yang memerangkap panas matahari di atmosfer. Ketika konsentrasi gas tersebut meningkat, panas yang terperangkap juga semakin banyak, sehingga suhu bumi meningkat.</p>
+                    <p>Akibatnya, terjadi pencairan es di kutub, kenaikan permukaan air laut, perubahan pola cuaca, dan gangguan ekosistem.</p>
+                    
+                    <strong>Interpretasi:</strong>
+                    <p>Pemanasan global merupakan ancaman serius bagi kehidupan di bumi. Oleh karena itu, diperlukan upaya kolektif untuk mengurangi emisi gas rumah kaca dan beralih ke energi terbarukan.</p>
+                </div>
+            </section>
+
+            <!-- G. Tantangan Era Digital -->
+            <section class="section-content">
+                <h2>G. Tantangan di Era Digital</h2>
+                <p>Di era Revolusi Industri 4.0 dan Society 5.0, teks eksplanasi menghadapi berbagai dinamika:</p>
+                <ul>
+                    <li><strong>Misinformasi dan Disinformasi Sains:</strong> Maraknya hoaks yang menyamarkan opini sebagai penjelasan ilmiah, seperti klaim palsu tentang vaksin, perubahan iklim, atau teori konspirasi. Hal ini menuntut siswa untuk lebih kritis dalam memvalidasi informasi.</li>
+                    <li><strong>Banjir Informasi:</strong> Terlalu banyaknya informasi yang tersedia di internet membuat sulit untuk membedakan mana penjelasan yang ilmiah dan mana yang pseudosains.</li>
+                    <li><strong>Visualisasi Data:</strong> Tuntutan untuk menyajikan penjelasan tidak hanya dalam bentuk teks, tetapi juga visualisasi data yang menarik (infografis, video animasi, simulasi interaktif).</li>
+                    <li><strong>Literasi Sains Rendah:</strong> Masih rendahnya pemahaman masyarakat tentang konsep-konsep ilmiah dasar, sehingga mudah terpengaruh oleh penjelasan yang tidak akurat.</li>
+                    <li><strong>Algoritma Media Sosial:</strong> Konten yang viral tidak selalu yang paling akurat, melainkan yang paling menarik atau provokatif, sehingga penjelasan ilmiah yang benar sering kalah populer.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Studi Kasus Nyata:</strong>
+                    <p>Pada masa pandemi COVID-19, beredar berbagai hoaks tentang asal-usul virus dan cara penularannya yang tidak ilmiah. Banyak orang menyebarkan informasi palsu yang menyamar sebagai "penjelasan ilmiah" tanpa dasar fakta yang valid. Kasus ini menunjukkan pentingnya kemampuan menulis dan membaca teks eksplanasi yang akurat untuk melawan misinformasi.</p>
+                </div>
+            </section>
+
+            <!-- H. Relevansi -->
+            <section class="section-content">
+                <h2>H. Relevansi untuk Kehidupan Sehari-hari</h2>
+                <p>Pemahaman tentang teks eksplanasi memiliki kekhasan relevansi yang tinggi bagi siswa:</p>
+                <ul>
+                    <li><strong>Literasi Sains:</strong> Siswa mampu memahami penjelasan ilmiah tentang fenomena alam dan sosial di sekitarnya, sehingga tidak mudah terpengaruh hoaks.</li>
+                    <li><strong>Berpikir Kritis:</strong> Melatih siswa untuk menganalisis hubungan sebab-akibat dan mengevaluasi validitas suatu penjelasan.</li>
+                    <li><strong>Kemampuan Menulis Ilmiah:</strong> Kemampuan menyusun teks eksplanasi dapat diterapkan untuk menulis artikel ilmiah, laporan penelitian, atau konten edukatif.</li>
+                    <li><strong>Pemecahan Masalah:</strong> Dengan memahami proses terjadinya suatu masalah, siswa dapat merumuskan solusi yang tepat.</li>
+                    <li><strong>Pendidikan Karakter:</strong> Menanamkan nilai kejujuran intelektual dan tanggung jawab dalam menyampaikan informasi.</li>
+                </ul>
+            </section>
+
+            <!-- POIN PENTING -->
+            <div class="exam-points">
+                <h3>💡 Poin Penting untuk Ujian & Asesmen</h3>
+                <ul>
+                    <li>Pahami perbedaan mendasar antara <strong>teks eksplanasi</strong> dengan teks laporan percobaan dan teks deskripsi.</li>
+                    <li>Kuasai 3 struktur utama teks eksplanasi: pernyataan umum, deretan penjelas, dan interpretasi/simpulan.</li>
+                    <li>Hafalkan dan mampu mengidentifikasi kaidah kebahasaan (konjungsi kausalitas, temporal, kata teknis) dalam sebuah kutipan teks.</li>
+                    <li>Siapkan contoh konkret teks eksplanasi tentang fenomena alam atau sosial yang pernah kalian baca atau alami.</li>
+                    <li>Pahami tantangan misinformasi sains di era digital dan cara mengatasinya dengan literasi kritis.</li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="action-buttons" style="margin-top: 50px;">
+            <a href="index.html" class="btn btn-outline">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-3.html" class="btn btn-primary">✍️ Uji Formatif Bab 3</a>
+            <a href="4.html" class="btn btn-outline">Bab Selanjutnya →</a>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="chapter-footer">
+            <div class="footer-info">
+                <p><strong>Bahasa Indonesia Kelas 8</strong></p>
+                <p>Buku daras untuk siswa dan praktisi pendidikan. Teori, praktik, dan aplikasi dalam pembelajaran literasi dan berbahasa.</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#daftar-pertemuan">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+
+            <div class="footer-info">
+                <p>Kontak: <a href="mailto:r27yulia@gmail.com" style="color: var(--gold); text-decoration: none;">r27yulia@gmail.com</a></p>
+                <p>MTs S Diniyah V Jurai</p>
+            </div>
+
+            <p class="copyright">© 2026 Yesi Hebroni. Hak cipta dilindungi undang-undang.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

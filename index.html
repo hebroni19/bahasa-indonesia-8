@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahasa Indonesia Kelas 8 | Yesi Hebroni</title>
+    <!-- Google Fonts untuk nuansa Luxury & Modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #0B1120; /* Deep Navy */
+            --card-bg: #151E32;
+            --gold: #D4AF37; /* Luxury Gold */
+            --gold-light: #F3E5AB;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, #1e293b 0%, var(--dark-bg) 60%);
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .book-cover-container {
+            position: relative;
+            text-align: center;
+        }
+
+        /* SCRIPT GANTI COVER: Ganti 'cover-buku.png' dengan file Anda */
+        .book-cover {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--border-gold);
+            transition: transform 0.4s ease;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold);
+        }
+
+        .meta-info p {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .meta-info span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), #B8941F);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- JABARAN ISI BUKU --- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .chapter-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .chapter-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .chapter-card .chapter-number {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .chapter-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .case-study {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 3px solid var(--gold);
+        }
+
+        .case-study strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* TOMBOL VIDEO */
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .video-btn:hover {
+            background: var(--gold);
+            color: var(--dark-bg);
+        }
+
+        /* --- TABEL ANALISIS --- */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+            background: var(--card-bg);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-light);
+        }
+
+        /* --- AUTHOR SECTION --- */
+        .author-section {
+            background: linear-gradient(to bottom, var(--dark-bg), #0f172a);
+            text-align: center;
+        }
+
+        .author-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-gold);
+        }
+
+        /* SCRIPT GANTI FOTO: Ganti 'photo-penulis.jpg' dengan file Anda */
+        .author-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .contact-link {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--gold);
+            transition: all 0.3s;
+        }
+        .contact-link:hover { color: var(--gold-light); border-bottom-style: solid; }
+
+        /* --- REFERENSI --- */
+        .references-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .references-list li {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .references-list li strong {
+            color: var(--text-light);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .meta-info { align-items: center; border-left: none; border-top: 2px solid var(--gold); padding-top: 20px; padding-left: 0; }
+            .chapter-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="book-cover-container">
+                <!-- GANTI NAMA FILE COVER DI SINI -->
+                <img src="cover-buku.png" alt="Cover Buku Bahasa Indonesia Kelas 8" class="book-cover">
+            </div>
+            <div class="hero-text">
+                <h1>Bahasa Indonesia<br>Kelas 8</h1>
+                <p class="subtitle">Panduan Komprehensif Berbasis Literasi, Kritik, dan Kreativitas</p>
+                
+                <div class="meta-info">
+                    <p>Penulis: <span>Yesi Hebroni</span></p>
+                    <p>Institusi: <span>MTs S Diniyah V Jurai</span></p>
+                    <p>Kontak: <span>r27yulia@gmail.com</span></p>
+                </div>
+
+                <a href="#daftar-pertemuan" class="btn-primary">Jelajahi Isi Buku</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JABARAN ISI BUKU (16 PERTEMUAN) -->
+    <section id="daftar-pertemuan" class="section">
+        <div class="container">
+            <h2 class="section-title">Peta Perjalanan Belajar</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Buku ini dirancang dalam 16 pertemuan strategis. Setiap bab dilengkapi dengan pendalaman materi, contoh kontekstual, dan analisis kasus nyata untuk mengasah kemampuan berpikir kritis siswa.
+            </p>
+
+            <div class="chapter-grid">
+                <!-- Pertemuan 1 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 01</span>
+                    <h3>Teks Laporan Percobaan</h3>
+                    <p>Mendalami struktur (tujuan, alat/bahan, langkah, hasil, simpulan) dan kaidah kebahasaan (kalimat pasif, konjungsi urutan). Fokus pada objektivitas data.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Laporan pembuatan "Slime" ramah lingkungan. Kasus: Kesalahan fatal dalam penyajian data hasil observasi yang menyebabkan kesimpulan bias dan tidak dapat diuji ulang.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_1" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="1.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 1 →</a>
+                </div>
+
+                <!-- Pertemuan 2 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 02</span>
+                    <h3>Teks Iklan, Slogan, dan Poster</h3>
+                    <p>Menganalisis unsur persuasif, visual, dan verbal dalam media promosi. Membedakan tujuan niaga dan layanan masyarakat.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Iklan layanan masyarakat tentang stunting. Kasus: Maraknya hoaks dan klaim kesehatan palsu dalam iklan digital yang tidak terverifikasi BPOM.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_2" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="2.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 2 →</a>
+                </div>
+
+                <!-- Pertemuan 3 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 03</span>
+                    <h3>Teks Eksplanasi</h3>
+                    <p>Menjelaskan proses "mengapa" dan "bagaimana" fenomena alam atau sosial terjadi secara ilmiah dan sistematis.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Proses terjadinya hujan asam atau fenomena alam lokal. Kasus: Misinformasi sains di media sosial yang menyamarkan opini sebagai fakta eksplanatif.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_3" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="3.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 3 →</a>
+                </div>
+
+                <!-- Pertemuan 4 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 04</span>
+                    <h3>Teks Ulasan (Resensi)</h3>
+                    <p>Membangun kemampuan menilai karya (buku/film) secara objektif berdasarkan unsur intrinsik, eksterinsik, dan bukti teks.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Resensi novel "Laskar Pelangi" atau film lokal terbaru. Kasus: Ulasan bias yang hanya berisi spoiler atau hujatan tanpa dasar analisis objektif.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_4" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="4.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 4 →</a>
+                </div>
+
+                <!-- Pertemuan 5 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 05</span>
+                    <h3>Teks Eksposisi</h3>
+                    <p>Menyusun gagasan utama dan argumen yang didukung oleh data valid untuk memperkuat pandangan penulis.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Artikel tentang "Pentingnya Literasi Digital di Pedesaan". Kasus: Argumen yang runtuh karena mengandalkan data usang atau sumber yang tidak kredibel.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_5" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="5.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 5 →</a>
+                </div>
+
+                <!-- Pertemuan 6 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 06</span>
+                    <h3>Teks Persuasi</h3>
+                    <p>Mempelajari teknik membujuk audiens secara etis melalui pendekatan emosional (pathos), logis (logos), dan kredibilitas (ethos).</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Pidato ajakan menjaga kebersihan sungai desa. Kasus: Manipulasi emosional berlebihan dalam iklan politik yang menjurus pada provokasi.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_6" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="6.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 6 →</a>
+                </div>
+
+                <!-- Pertemuan 7 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 07</span>
+                    <h3>Teks Biografi</h3>
+                    <p>Menggali keteladanan tokoh melalui struktur peristiwa penting, masalah, dan solusi yang dihadapi tokoh.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Biografi singkat B.J. Habibie atau tokoh lokal berprestasi. Kasus: Karya fiksi yang dibalut sebagai biografi (pseudo-biografi) untuk tujuan komersial semata.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_7" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="7.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 7 →</a>
+                </div>
+
+                <!-- Pertemuan 8: UTS -->
+                <div class="chapter-card" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.05);">
+                    <span class="chapter-number" style="color: #ef4444;">Pertemuan 08</span>
+                    <h3 style="color: #fca5a5;">Ujian Tengah Semester (UTS)</h3>
+                    <p>Evaluasi komprehensif terhadap pemahaman siswa pada Pertemuan 1 s.d. 7. Meliputi tes tertulis analisis teks dan tugas proyek mini.</p>
+                    <div class="case-study" style="border-left-color: #ef4444;">
+                        <strong style="color: #ef4444;">Fokus Evaluasi:</strong>
+                        Kemampuan membedakan jenis teks, mengidentifikasi struktur, dan menemukan kesalahan logika dalam kasus yang diberikan.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_UTS" target="_blank" class="video-btn" style="border-color: #ef4444; color: #fca5a5;">▶ Video Pembahasan Soal UTS</a>
+                    <br><br>
+                    <a href="8.html" target="_blank" style="color: #fca5a5; text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 8 (UTS) →</a>
+                </div>
+
+                <!-- Pertemuan 9 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 09</span>
+                    <h3>Teks Berita</h3>
+                    <p>Memahami unsur 5W+1H (ADIKSIMBA), kepala berita (lead), dan prinsip jurnalisme berimbang.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Berita bencana alam atau prestasi sekolah. Kasus: Jurnalisme kuning (yellow journalism) dan praktik clickbait yang mengorbankan akurasi fakta.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_9" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="9.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 9 →</a>
+                </div>
+
+                <!-- Pertemuan 10 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 10</span>
+                    <h3>Teks Prosedur Kompleks</h3>
+                    <p>Menyusun langkah kerja yang sistematis, jelas, dan aman, termasuk penggunaan kalimat imperatif dan teknis.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Cara mengurus dokumen kependudukan (e-KTP) atau SOP laboratorium. Kasus: Ambiguitas instruksi yang menyebabkan kesalahan fatal dalam praktik.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_10" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="10.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 10 →</a>
+                </div>
+
+                <!-- Pertemuan 11 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 11</span>
+                    <h3>Teks Pidato Persuasif</h3>
+                    <p>Merancang naskah pidato dengan pembukaan yang menarik, isi yang berbobot, dan penutup yang berkesan, serta teknik penyampaian.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Pidato hari kemerdekaan atau perpisahan. Kasus: Pidato yang monoton dan tidak menyentuh audiens karena kurangnya penyesuaian bahasa dengan demografi pendengar.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_11" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="11.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 11 →</a>
+                </div>
+
+                <!-- Pertemuan 12 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 12</span>
+                    <h3>Teks Drama (Unsur & Kaidah)</h3>
+                    <p>Mengenali struktur drama (prolog, dialog, epilog), konflik, dan karakteristik tokoh melalui naskah.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Analisis naskah drama "Bapak" atau karya kontemporer. Kasus: Dialog yang terdengar kaku dan tidak natural karena terlalu banyak narasi eksposisi.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_12" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="12.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 12 →</a>
+                </div>
+
+                <!-- Pertemuan 13 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 13</span>
+                    <h3>Teks Drama (Pementasan)</h3>
+                    <p>Praktik mengubah naskah menjadi pementasan, meliputi blocking, ekspresi, intonasi, dan tata panggung sederhana.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Pementasan drama pendek di kelas. Kasus: Kurangnya koordinasi tim produksi (cahaya, suara) yang mengganggu penyampaian pesan drama.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_13" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="13.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 13 →</a>
+                </div>
+
+                <!-- Pertemuan 14 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 14</span>
+                    <h3>Buku Fiksi dan Nonfiksi</h3>
+                    <p>Membedakan karakteristik, tujuan, dan unsur pembangun antara karya imajinatif dan karya berbasis fakta.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Membandingkan novel sejarah dengan buku teks sejarah. Kasus: Kesalahpahaman pembaca muda yang menganggap semua isi novel sejarah adalah fakta mutlak.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_14" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="14.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 14 →</a>
+                </div>
+
+                <!-- Pertemuan 15 -->
+                <div class="chapter-card">
+                    <span class="chapter-number">Pertemuan 15</span>
+                    <h3>Literasi Digital & Teks Nonfiksi</h3>
+                    <p>Strategi menelusuri, memvalidasi, dan mensintesis informasi dari berbagai sumber digital secara etis dan kritis.</p>
+                    <div class="case-study">
+                        <strong>Contoh & Kasus:</strong>
+                        Praktik cek fakta (fact-checking) artikel viral. Kasus: Penyebaran ujaran kebencian atau disinformasi yang dikemas seolah-olah sebagai artikel nonfiksi ilmiah.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_15" target="_blank" class="video-btn">▶ Tonton Video</a>
+                    <br><br>
+                    <a href="15.html" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 15 →</a>
+                </div>
+
+                <!-- Pertemuan 16: UAS -->
+                <div class="chapter-card" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.05);">
+                    <span class="chapter-number" style="color: #ef4444;">Pertemuan 16</span>
+                    <h3 style="color: #fca5a5;">Ujian Akhir Semester (UAS)</h3>
+                    <p>Evaluasi akhir komprehensif dan refleksi pembelajaran. Mengukur capaian kompetensi membaca, menulis, dan berpikir kritis secara holistik.</p>
+                    <div class="case-study" style="border-left-color: #ef4444;">
+                        <strong style="color: #ef4444;">Fokus Evaluasi:</strong>
+                        Proyek akhir (portofolio teks) dan ujian tertulis yang mengintegrasikan seluruh jenis teks yang telah dipelajari selama satu tahun ajaran.
+                    </div>
+                    <!-- GANTI LINK VIDEO DI SINI -->
+                    <a href="https://youtube.com/watch?v=CONTOH_LINK_VIDEO_UAS" target="_blank" class="video-btn" style="border-color: #ef4444; color: #fca5a5;">▶ Video Refleksi & Pembahasan UAS</a>
+                    <br><br>
+                    <a href="16.html" target="_blank" style="color: #fca5a5; text-decoration: none; font-weight: 600;">Buka Materi Pertemuan 16 (UAS) →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALISIS TABEL PERBANDINGAN -->
+    <section class="section" style="background: #0f172a;">
+        <div class="container">
+            <h2 class="section-title">Analisis Perbandingan Pendekatan</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">
+                Mengapa buku ini berbeda? Tabel berikut membandingkan pendekatan tradisional dengan pendekatan modern yang diadopsi dalam buku ini.
+            </p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek Pembelajaran</th>
+                            <th>Pendekatan Tradisional</th>
+                            <th>Pendekatan Modern (Buku Ini)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fokus Utama</strong></td>
+                            <td>Hafalan teori dan definisi jenis teks.</td>
+                            <td>Pemahaman kontekstual, analisis kritis, dan penciptaan karya nyata.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Media Pembelajaran</strong></td>
+                            <td>Buku teks konvensional, ceramah satu arah.</td>
+                            <td>Integrasi video interaktif, studi kasus digital, dan literasi media.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peran Siswa</strong></td>
+                            <td>Penerima informasi pasif (objek).</td>
+                            <td>Penjelajah aktif, kritikus, dan kreator konten (subjek).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evaluasi</strong></td>
+                            <td>Ujian tertulis berbasis pilihan ganda (recall).</td>
+                            <td>Penilaian autentik: portofolio, proyek, dan analisis kasus (higher-order thinking).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Konten Kasus</strong></td>
+                            <td>Contoh teks yang sudah usang atau tidak relevan.</td>
+                            <td>Studi kasus terkini (hoaks, isu lingkungan, literasi digital) yang dekat dengan dunia siswa.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFERENSI BUKU TERBARU -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Referensi Akademik</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">
+                Materi dalam buku ini diperkaya dan divalidasi menggunakan sumber-sumber terpercaya dan terbaru.
+            </p>
+            <ul class="references-list">
+                <li>
+                    <strong>Kemendikbudristek. (2022).</strong>
+                    <em>Bahasa Indonesia: Kelas VIII SMP/MTs (Edisi Kurikulum Merdeka).</em> Jakarta: Pusat Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kemendikbudristek.
+                </li>
+                <li>
+                    <strong>Badan Pengembangan dan Pembinaan Bahasa. (2023).</strong>
+                    <em>Tata Bahasa Baku Bahasa Indonesia (Edisi ke-4).</em> Jakarta: Balai Pustaka. (Referensi utama kaidah kebahasaan).
+                </li>
+                <li>
+                    <strong>Alwi, Hasan, dkk. (2023).</strong>
+                    <em>Kamus Besar Bahasa Indonesia (KBBI) Daring.</em> Jakarta: Badan Bahasa, Kemendikbudristek. Diakses untuk validitas istilah dan ejaan terkini.
+                </li>
+                <li>
+                    <strong>Keraf, Gorys. (2021).</strong>
+                    <em>Komposisi: Sebuah Pengantar Kemahiran Bahasa (Cetakan Ulang Terbaru).</em> Ende: Nusa Indah. (Referensi pendalaman struktur teks dan argumentasi).
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- AUTHOR SECTION -->
+    <section class="section author-section">
+        <div class="container">
+            <h2 class="section-title">Tentang Penulis</h2>
+            <div class="author-card">
+                <!-- GANTI NAMA FILE FOTO DI SINI -->
+                <img src="photo-penulis.jpg" alt="Yesi Hebroni" class="author-photo">
+                <h3 style="color: var(--text-light); margin-bottom: 10px;">Yesi Hebroni</h3>
+                <p style="color: var(--gold); font-weight: 600; margin-bottom: 20px;">Guru Bahasa Indonesia | MTs S Diniyah V Jurai</p>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">
+                    Berdedikasi untuk meningkatkan literasi dan kemampuan berpikir kritis siswa melalui pendekatan pembelajaran bahasa yang relevan, menyenangkan, dan berakar pada nilai-nilai kearifan lokal serta kemajuan digital.
+                </p>
+                <p style="color: var(--text-light);">
+                    📧 Hubungi: <a href="mailto:r27yulia@gmail.com" class="contact-link">r27yulia@gmail.com</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yesi Hebroni - MTs S Diniyah V Jurai. Hak Cipta Dilindungi.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Didesain dengan prinsip Modern-Stylish-Luxury untuk Pendidikan Berkualitas.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
